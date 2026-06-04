@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doc Formatter</title>
+    <!-- Google Fonts for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* GENERAL BODY */
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f4f7fc;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* HEADER & TAGLINE */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        p.tagline {
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* TEXTAREA AND INPUT */
+        textarea, input, select {
+            width: 100%;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* BUTTONS */
+        button {
+            font-family: 'Montserrat', sans-serif;
+            padding: 8px 12px;
+            font-size: 14px;
+            margin: 3px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            color: #fff;
+        }
+        /* Distinct colors for groups */
+        .heading-btn { background-color: #3498db; }
+        .rest-btn { background-color: #2ecc71; }
+        .all-btn { background-color: #e67e22; }
+        .general-btn { background-color: #9b59b6; } /* Standard Format button */
+        /* Hover effect */
+        button:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* BUTTON BAR CARDS */
+        .button-bar {
+            margin-bottom: 15px;
+            padding: 12px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        /* OUTPUT PANEL */
+        #output {
+            white-space: pre-wrap;
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-top: 15px;
+            background-color: #fff;
+            min-height: 80px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        /* INFO PANEL */
+        .commands {
+            font-family: 'Roboto', sans-serif;
+            font-size: 14px;
+            color: #333;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .commands b {
+            color: #2c3e50;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* DROPDOWN STYLING */
+        select {
+            cursor: pointer;
+}
+/* TAGS */
+.tag-box {
+    margin-bottom: 10px;
+}
+.tag {
+    display: inline-block;
+    background: #3498db;
+    color: white;
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.tag span {
+    font-size: 10px;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+.tag span:hover {
+    color: #ffdddd;
+}
+.clear-btn {
+    background-color: #e74c3c;
+}
+    </style>
+</head>
+<body>
+
+<h1>Welcome to Doc Formatter!</h1>
+<p class="tagline">You've come to the right place to format your text quickly and beautifully.</p>
+
+<!-- BUTTONS AND DROPDOWNS -->
+<div class="button-bar">
+    <b>Heading:</b>
+    <button class="heading-btn" onclick="addCommand('Heading - B')">Bold</button>
+    <button class="heading-btn" onclick="addCommand('Heading - I')">Italic</button>
+    <button class="heading-btn" onclick="addCommand('Heading - U')">Underline</button>
+    <select onchange="if(this.value) { addCommand('Heading - FontSize - ' + this.value); this.value=''; }">
+        <option value="">Font Size</option>
+        <script>for (let i=1;i<=100;i++){document.write(`<option value="${i}">${i}</option>`);}</script>
+    </select>
+    <select onchange="if(this.value) { addCommand('Heading - Color - ' + this.value); this.value=''; }">
+        <option value="">Color</option>
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+        <option value="orange">Orange</option>
+        <option value="purple">Purple</option>
+        <option value="pink">Pink</option>
+        <option value="brown">Brown</option>
+        <option value="gray">Gray</option>
+        <option value="cyan">Cyan</option>
+        <option value="magenta">Magenta</option>
+        <option value="lime">Lime</option>
+        <option value="maroon">Maroon</option>
+        <option value="navy">Navy</option>
+        <option value="teal">Teal</option>
+        <option value="olive">Olive</option>
+        <option value="silver">Silver</option>
+    </select>
+    <button class="heading-btn" onclick="addCommand('Heading - Bullet')">Bullet</button>
+    <button class="heading-btn" onclick="addCommand('Heading - Align - L')">Align L</button>
+    <button class="heading-btn" onclick="addCommand('Heading - Align - C')">Align C</button>
+    <button class="heading-btn" onclick="addCommand('Heading - Align - R')">Align R</button>
+</div>
+
+<div class="button-bar">
+    <b>Rest:</b>
+    <button class="rest-btn" onclick="addCommand('Rest - B')">Bold</button>
+    <button class="rest-btn" onclick="addCommand('Rest - I')">Italic</button>
+    <button class="rest-btn" onclick="addCommand('Rest - U')">Underline</button>
+    <select onchange="if(this.value) { addCommand('Rest - FontSize - ' + this.value); this.value=''; }">
+        <option value="">Font Size</option>
+        <script>for (let i=1;i<=100;i++){document.write(`<option value="${i}">${i}</option>`);}</script>
+    </select>
+    <select onchange="if(this.value) { addCommand('Rest - Color - ' + this.value); this.value=''; }">
+        <option value="">Color</option>
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+        <option value="orange">Orange</option>
+        <option value="purple">Purple</option>
+        <option value="pink">Pink</option>
+        <option value="brown">Brown</option>
+        <option value="gray">Gray</option>
+        <option value="cyan">Cyan</option>
+        <option value="magenta">Magenta</option>
+        <option value="lime">Lime</option>
+        <option value="maroon">Maroon</option>
+        <option value="navy">Navy</option>
+        <option value="teal">Teal</option>
+        <option value="olive">Olive</option>
+        <option value="silver">Silver</option>
+    </select>
+    <button class="rest-btn" onclick="addCommand('Rest - Bullet')">Bullet</button>
+    <button class="rest-btn" onclick="addCommand('Rest - Align - L')">Align L</button>
+    <button class="rest-btn" onclick="addCommand('Rest - Align - C')">Align C</button>
+    <button class="rest-btn" onclick="addCommand('Rest - Align - R')">Align R</button>
+</div>
+
+<div class="button-bar">
+    <b>All:</b>
+    <button class="all-btn" onclick="addCommand('All - B')">Bold</button>
+    <button class="all-btn" onclick="addCommand('All - I')">Italic</button>
+    <button class="all-btn" onclick="addCommand('All - U')">Underline</button>
+    <select onchange="if(this.value) { addCommand('All - FontSize - ' + this.value); this.value=''; }">
+        <option value="">Font Size</option>
+        <script>for (let i=1;i<=100;i++){document.write(`<option value="${i}">${i}</option>`);}</script>
+    </select>
+    <select onchange="if(this.value) { addCommand('All - Color - ' + this.value); this.value=''; }">
+        <option value="">Color</option>
+        <option value="black">Black</option>
+        <option value="white">White</option>
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+        <option value="orange">Orange</option>
+        <option value="purple">Purple</option>
+        <option value="pink">Pink</option>
+        <option value="brown">Brown</option>
+        <option value="gray">Gray</option>
+        <option value="cyan">Cyan</option>
+        <option value="magenta">Magenta</option>
+        <option value="lime">Lime</option>
+        <option value="maroon">Maroon</option>
+        <option value="navy">Navy</option>
+        <option value="teal">Teal</option>
+        <option value="olive">Olive</option>
+        <option value="silver">Silver</option>
+    </select>
+    <button class="all-btn" onclick="addCommand('All - Bullet')">Bullet</button>
+    <button class="all-btn" onclick="addCommand('All - Align - L')">Align L</button>
+    <button class="all-btn" onclick="addCommand('All - Align - C')">Align C</button>
+    <button class="all-btn" onclick="addCommand('All - Align - R')">Align R</button>
+</div>
+
+<!-- STANDARD FORMAT BUTTON -->
+<div class="button-bar">
+    <b>Standard Format:</b>
+    <button class="general-btn" onclick="addCommand('Standard Format')">Apply Standard Format</button>
+</div>
+
+<!-- TEXTAREA AND COMMAND BOX -->
+<div class="button-bar">
+    <b>Upload File:</b><br><br>
+    
+    <input type="file" id="fileInput" style="margin-bottom:10px;">
+    
+    <button class="general-btn" onclick="uploadFile()">
+        Upload & Extract Text
+    </button>
+</div>
+<textarea id="inputText" rows="10" placeholder="Paste your text here"></textarea>
+<input id="command" oninput="updateTags()" placeholder="Commands will appear here when buttons or dropdowns are clicked">
+<div id="tags" class="tag-box"></div>
+
+<!-- ORIGINAL INFO PANEL UNCHANGED + STANDARD FORMAT INFO -->
+<div class="commands">
+    <b>Available Commands:</b><br><br>
+
+    <u>HEADINGS ONLY:</u><br>
+    - <b>Heading - B</b> : Bold all uppercase lines<br>
+    - <b>Heading - I</b> : Italicize headings<br>
+    - <b>Heading - U</b> : Underline headings<br>
+    - <b>Heading - FontSize - N</b> : Change font size of headings (replace N with number, e.g., 24)<br>
+    - <b>Heading - Color - colorname</b> : Change color of headings (e.g., red, #ff0000)<br><br>
+
+    <u>REST ONLY (exclude headings):</u><br>
+    - <b>Rest - B</b> : Bold all lines except headings<br>
+    - <b>Rest - I</b> : Italicize all lines except headings<br>
+    - <b>Rest - U</b> : Underline all lines except headings<br>
+    - <b>Rest - FontSize - N</b> : Change font size of non-heading lines<br>
+    - <b>Rest - Color - colorname</b> : Change color of non-heading lines<br><br>
+
+    <u>FULL TEXT:</u><br>
+    - <b>All - B</b> : Bold everything<br>
+    - <b>All - I</b> : Italicize everything<br>
+    - <b>All - U</b> : Underline everything<br>
+    - <b>All - FontSize - N</b> : Change font size of entire text<br>
+    - <b>All - Color - colorname</b> : Change color of entire text<br><br>
+
+    <u>STANDARD FORMAT:</u><br>
+    - <b>Standard Format</b> : Applies preset formatting:<br>
+      &nbsp;&nbsp;• Headings → Bold, Underline, Font size 25, Center aligned<br>
+      &nbsp;&nbsp;• Rest → Italic, Font size 20, Left aligned<br><br>
+
+    <u>OTHER COMMANDS:</u><br>
+    - <b>Bullet</b> : Add bullet points<br>
+    - <b>Align - L</b> : Align left<br>
+    - <b>Align - C</b> : Center text<br>
+    - <b>Align - R</b> : Align right<br><br>
+
+    <i>Example of combining commands:</i><br>
+    <code>
+    Heading - B Heading - Color - blue Rest - I Rest - FontSize - 16 All - U Bullet Align - C
+    </code><br>
+    This will:<br>
+    1. Bold and color headings blue.<br>
+    2. Italicize the rest of the text and set font size 16px.<br>
+    3. Underline everything.<br>
+    4. Add bullets.<br>
+    5. Center align the text.<br>
+</div>
+
+<!-- FORMAT BUTTON -->
+<button style="background-color:#9b59b6; color:#fff; font-family:'Montserrat',sans-serif; padding:8px 16px; border-radius:6px; border:none; cursor:pointer;" onclick="sendData()">Format</button>
+<button class="clear-btn" onclick="clearAll()">Clear</button>
+<select id="downloadType"
+        style="width:180px; display:inline-block;">
+    <option value="">Download As...</option>
+    <option value="docx">DOCX</option>
+    <option value="pdf">PDF</option>
+    <option value="txt">TXT</option>
+    <option value="pptx">PPTX</option>
+    <option value="xlsx">XLSX</option>
+    <option value="csv">CSV</option>
+</select>
+
+<button class="general-btn" onclick="downloadFile()">
+    Download
+</button>
+
+<h3>Output:</h3>
+<div id="output"></div>
+
+<script>
+async function uploadFile() {
+    const fileInput = document.getElementById("fileInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select a file");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("inputText").value = data.text;
+}
+function addCommand(cmd) {
+    const input = document.getElementById("command");
+    if (input.value.trim() !== "") {
+        input.value += " " + cmd;
+    } else {
+        input.value = cmd;
+    }
+
+    updateTags(); // ADD THIS LINE
+}
+
+async function sendData() {
+    const text = document.getElementById("inputText").value;
+    let command = document.getElementById("command").value;
+
+    // OVERRIDE IF STANDARD FORMAT IS CHOSEN
+    if(command.toLowerCase().includes("standard format")) {
+        command = "standard format"; // clears other commands
+    }
+
+    const response = await fetch("/format", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text, command})
+    });
+
+    const data = await response.json();
+    document.getElementById("output").innerHTML = data.output;
+}
+function updateTags() {
+    const command = document.getElementById("command").value;
+    const tagsDiv = document.getElementById("tags");
+
+    tagsDiv.innerHTML = "";
+
+    if (command.trim() === "") return;
+
+    // Split full commands properly
+    const commands = command.match(/(Heading|Rest|All)\s-\s[^]+?(?=(Heading|Rest|All)\s-\s|Standard Format|$)|Standard Format/g);
+    if (!commands) return;
+
+    commands.forEach(cmd => {
+        const safeText = cmd.replace(/'/g, "\\'");
+        tagsDiv.innerHTML += `
+            <span class="tag">
+                ${cmd}
+                <span onclick="removeTag('${safeText}')" style="margin-left:6px; cursor:pointer;">❌</span>
+            </span>
+        `;
+    });
+}
+
+function removeTag(tagText) {
+    let commandInput = document.getElementById("command");
+
+    // Remove the exact command string
+    let updated = commandInput.value.replace(tagText, "").trim();
+
+    // Clean extra spaces
+    updated = updated.replace(/\s+/g, " ");
+
+    commandInput.value = updated;
+    updateTags();
+}
+
+function clearAll() {
+    document.getElementById("inputText").value = "";
+    document.getElementById("command").value = "";
+    document.getElementById("output").innerHTML = "";
+    document.getElementById("tags").innerHTML = "";
+}
+
+function downloadFile() {
+
+    const format =
+        document.getElementById("downloadType").value;
+
+    if (!format) {
+        alert("Please select a download format");
+        return;
+    }
+
+        const output = document.getElementById("output").innerHTML;
+
+    // Prevent downloading if the output box is empty
+    if (!output.trim()) {
+        alert("Please format some text first before downloading!");
+        return;
+    }
+
+    fetch("/download", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            content: output,
+            filetype: format
+        })
+    })
+    .then(response => response.blob())
+    .then(blob => {
+
+        const url =
+            window.URL.createObjectURL(blob);
+
+        const a =
+            document.createElement("a");
+
+        a.href = url;
+        a.download =
+            "formatted_document." + format;
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        window.URL.revokeObjectURL(url);
+    });
+
+}
+
+</script>
+
+</body>
+</html>
